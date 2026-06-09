@@ -1,29 +1,95 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<title>สูตรคูณ</title>
+
+<style>
+    body {
+        font-family: Tahoma, sans-serif;
+        background: linear-gradient(135deg, #cfe9ff, #e6f4ff);
+        margin: 0;
+        padding: 0;
+    }
+
+    .box {
+        width: 400px;
+        margin: 80px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    h2 {
+        color: #3498db;
+    }
+
+    input[type=number] {
+        padding: 10px;
+        width: 60%;
+        border-radius: 8px;
+        border: 1px solid #bcdffb;
+        outline: none;
+    }
+
+    input[type=submit] {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        background: #5dade2;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    input[type=submit]:hover {
+        background: #3498db;
+    }
+
+    .result {
+        margin-top: 15px;
+        text-align: left;
+        background: #f0f8ff;
+        padding: 12px;
+        border-radius: 8px;
+        border-left: 5px solid #5dade2;
+        line-height: 1.8;
+    }
+</style>
+
 </head>
 <body>
 
-<h1>งานที่1 ตงเจิ้น ลิน BIT2/5 เลขที่18</h1>
+<div class="box">
+<h2>📘 สูตรคูณ</h2>
 
-<form action="">
-    <label for="">เลขแม่สูตรคูณ</label> <Br>
-    <input type="number" name="num" id="">
-
-    <input type="submit" value="คำนวณ">
-</form>    
-
+<form method="GET">
+<input type="number" name="num" placeholder="ใส่เลข" required>
+<input type="submit" value="คำนวณ">
+</form>
 <?php
-    if(isset($_GET["num"])){
-        $num = $_GET["num"];
 
-        echo "สูตรคูณแม่ " . $num;
+if(isset($_GET["num"])){
+    $num = $_GET["num"];
+
+    echo "<div class=\'result\'>";
+    echo "<b>สูตรคูณแม่ $num</b><br>";
+
+    for($i=1;$i<=12;$i++){
+        echo "$num x $i = ".($num*$i)."<br>";
     }
-
+    
+    echo "</div>";
+    echo '<br><a href="while.php">ไปหน้าถัดไป (while)</a>';
+}
 ?>
+
+
+</div>
 
 </body>
 </html>
+';
